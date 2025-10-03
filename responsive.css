@@ -1,0 +1,73 @@
+/* Responsive overrides: keep original design but make layouts fluid for tablets and phones.
+   Added rules are conservative to avoid visual changes on desktop. */
+
+html, body {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+/* Make images fluid */
+img, .u-image, .u-back-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Make containers responsive */
+.u-sheet, .u-container-layout, .u-section-1 .u-sheet-1, .u-sheet-1 {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px; /* keep desktop width */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Responsive navigation: stack and show hamburger earlier */
+@media (max-width: 1024px) {
+  .u-menu.u-menu-hamburger { display: block; }
+  .u-menu[data-responsive-from] .u-custom-menu { display: none !important; }
+  .u-menu .u-menu-collapse { display: block !important; }
+  .u-menu .u-nav { flex-wrap: wrap; }
+}
+
+/* Improve typography on small screens */
+@media (max-width: 768px) {
+  h1.u-text-1 { font-size: 1.6rem !important; line-height: 1.2 !important; }
+  h2, h3, h4, h5 { font-size: 1rem; }
+  .u-text { font-size: .95rem; }
+  .u-btn { padding: 10px 14px !important; }
+
+  /* Stack lists and repeaters vertically */
+  .u-list-1 .u-repeater-1 .u-repeater-item, 
+  .u-list-2 .u-repeater .u-repeater-item,
+  .u-layout-row > .u-layout-cell {
+    width: 100% !important;
+    display: block !important;
+  }
+
+  /* Gallery adjustments */
+  .u-gallery-inner { grid-template-columns: 1fr !important; }
+}
+
+/* Tablet-specific tweaks */
+@media (min-width: 769px) and (max-width: 1024px) {
+  h1.u-text-1 { font-size: 2.4rem !important; }
+  .u-gallery-inner { grid-auto-flow: column; }
+}
+
+/* Ensure footer and backlinks don't overflow */
+.u-backlink, .u-section-7 { padding-left: 16px; padding-right: 16px; }
+
+/* Accessibility: larger tap targets */
+a.u-nav-link, .u-btn { min-height: 44px; }
+
+/* RTL support: respect dir attribute on html (Arabic pages) */
+html[dir="rtl"] .u-menu .u-nav { direction: rtl; }
+
+/* Small utility helpers */
+.hidden-on-mobile { display: none !important; }
+.show-on-mobile { display: block !important; }
+
+/* Leave rest to original styles; these overrides are minimal and safe */

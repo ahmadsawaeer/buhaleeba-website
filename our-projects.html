@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html style="font-size: 16px;" lang="en"><head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <title>our projects</title>
+    <link rel="stylesheet" href="nicepage.css" media="screen">
+<link rel="stylesheet" href="our-projects.css" media="screen">
+    <script class="u-script" type="text/javascript" src="jquery.js" defer=""></script>
+    <script class="u-script" type="text/javascript" src="nicepage.js" defer=""></script>
+    <meta name="generator" content="Nicepage 7.13.0, nicepage.com">
+    <script> (function() {
+  // Initialize slider(s) by id/class
+  const slider = document.getElementById('myDraggableSlider');
+  if (!slider) return;
+  const track = slider.querySelector('.track');
+  let slides = Array.from(track.children);
+  let isDown = false;
+  let startX = 0;
+  let prevTranslate = 0;
+  let currentTranslate = 0;
+  let animationFrameId = null;
+  let slideStep = 0;
+  let minTranslate = 0;
+  function recalc() {
+    slides = Array.from(track.children);
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+    const slideRect = slides[0] ? slides[0].getBoundingClientRect() : { width: 0 };
+    slideStep = Math.round(slideRect.width + gap);
+    // maximum negative translate = total width - visible width
+    const totalWidth = track.scrollWidth;
+    const visible = slider.clientWidth;
+    minTranslate = Math.min(0, visible - totalWidth);
+    // if translate out of bounds, clamp
+    currentTranslate = clamp(currentTranslate, minTranslate, 0);
+    setTransform(currentTranslate);
+  }
+  function clamp(v, a, b) {
+    return Math.max(a, Math.min(b, v));
+  }
+  function setTransform(x) {
+    track.style.transform = `translate3d(${x}px,0,0)`;
+  }
+  function onPointerDown(e) {
+    isDown = true;
+    slider.classList.add('dragging');
+    startX = e.clientX;
+    prevTranslate = currentTranslate;
+    // prevent text/image drag
+    track.setPointerCapture && track.setPointerCapture(e.pointerId);
+    track.style.transition = 'none';
+  }
+  function onPointerMove(e) {
+    if (!isDown) return;
+    const dx = e.clientX - startX;
+    currentTranslate = prevTranslate + dx;
+    // clamp while dragging (soft clamp to allow slight overscroll)
+    const over = 80; // how much user can overshoot
+    currentTranslate = clamp(currentTranslate, minTranslate - over, 0 + over);
+    // use rAF for smoothness
+    if (!animationFrameId) {
+      animationFrameId = requestAnimationFrame(() => {
+        setTransform(currentTranslate);
+        animationFrameId = null;
+      });
+    }
+    e.preventDefault();
+  }
+  function onPointerUp(e) {
+    if (!isDown) return;
+    isDown = false;
+    slider.classList.remove('dragging');
+    track.releasePointerCapture && track.releasePointerCapture(e.pointerId);
+    // Snap to nearest slide
+    if (slideStep <= 0) {
+      track.style.transition = '';
+      return;
+    }
+    // compute nearest index from currentTranslate
+    let index = Math.round(-currentTranslate / slideStep);
+    index = Math.max(0, Math.min(index, slides.length - 1));
+    currentTranslate = clamp(-index * slideStep, minTranslate, 0);
+    // animate to snapped position
+    track.style.transition = 'transform 300ms cubic-bezier(.22,.9,.35,1)';
+    setTransform(currentTranslate);
+  }
+  // Mouse leave should act like pointerup
+  function onPointerCancel(e) { if (isDown) onPointerUp(e); }
+  // Keyboard navigation (left/right) for convenience
+  function onKey(e) {
+    if (e.key === 'ArrowRight') moveBy(1);
+    if (e.key === 'ArrowLeft') moveBy(-1);
+  }
+  function moveBy(delta) {
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+    const step = slideStep || (slides[0] ? slides[0].getBoundingClientRect().width + gap : 320);
+    // find nearest index
+    let index = Math.round(-currentTranslate / step);
+    index = clamp(index + delta, 0, slides.length - 1);
+    currentTranslate = clamp(-index * step, minTranslate, 0);
+    track.style.transition = 'transform 300ms cubic-bezier(.22,.9,.35,1)';
+    setTransform(currentTranslate);
+  }
+  // Events
+  track.addEventListener('pointerdown', onPointerDown);
+  window.addEventListener('pointermove', onPointerMove);
+  window.addEventListener('pointerup', onPointerUp);
+  window.addEventListener('pointercancel', onPointerCancel);
+  window.addEventListener('resize', recalc);
+  window.addEventListener('keydown', onKey);
+  // Initial calc after images load
+  function waitImages(cb) {
+    const imgs = Array.from(track.querySelectorAll('img'));
+    let left = imgs.length;
+    if (!left) return cb();
+    imgs.forEach(i => {
+      if (i.complete) { left--; if (!left) cb(); return; }
+      i.addEventListener('load', () => { left--; if (!left) cb(); });
+      i.addEventListener('error', () => { left--; if (!left) cb(); });
+    });
+  }
+  waitImages(recalc);
+  // expose for debugging (optional)
+  slider._recalc = recalc;
+})(); </script>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <link id="u-page-google-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&amp;family=Palanquin+Dark:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900">
+    <script type="application/ld+json">{
+		"@context": "http://schema.org",
+		"@type": "Organization",
+		"name": "Site2",
+		"logo": "images/7c1b6f497530e10969f722afa6a0bfca.bhh-original-color-with-text-print.webp"
+}</script>
+    <meta name="theme-color" content="#478ac9">
+    <meta property="og:title" content="our projects">
+    <meta property="og:description" content="">
+    <meta property="og:type" content="website">
+  <script>
+(function() {
+  // Initialize slider(s) by id/class
+  const slider = document.getElementById('myDraggableSlider');
+  if (!slider) return;
+
+  const track = slider.querySelector('.track');
+  let slides = Array.from(track.children);
+  let isDown = false;
+  let startX = 0;
+  let prevTranslate = 0;
+  let currentTranslate = 0;
+  let animationFrameId = null;
+  let slideStep = 0;
+  let minTranslate = 0;
+
+  function recalc() {
+    slides = Array.from(track.children);
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+    const slideRect = slides[0] ? slides[0].getBoundingClientRect() : { width: 0 };
+    slideStep = Math.round(slideRect.width + gap);
+    // maximum negative translate = total width - visible width
+    const totalWidth = track.scrollWidth;
+    const visible = slider.clientWidth;
+    minTranslate = Math.min(0, visible - totalWidth);
+    // if translate out of bounds, clamp
+    currentTranslate = clamp(currentTranslate, minTranslate, 0);
+    setTransform(currentTranslate);
+  }
+
+  function clamp(v, a, b) {
+    return Math.max(a, Math.min(b, v));
+  }
+
+  function setTransform(x) {
+    track.style.transform = `translate3d(${x}px,0,0)`;
+  }
+
+  function onPointerDown(e) {
+    isDown = true;
+    slider.classList.add('dragging');
+    startX = e.clientX;
+    prevTranslate = currentTranslate;
+    // prevent text/image drag
+    track.setPointerCapture && track.setPointerCapture(e.pointerId);
+    track.style.transition = 'none';
+  }
+
+  function onPointerMove(e) {
+    if (!isDown) return;
+    const dx = e.clientX - startX;
+    currentTranslate = prevTranslate + dx;
+    // clamp while dragging (soft clamp to allow slight overscroll)
+    const over = 80; // how much user can overshoot
+    currentTranslate = clamp(currentTranslate, minTranslate - over, 0 + over);
+    // use rAF for smoothness
+    if (!animationFrameId) {
+      animationFrameId = requestAnimationFrame(() => {
+        setTransform(currentTranslate);
+        animationFrameId = null;
+      });
+    }
+    e.preventDefault();
+  }
+
+  function onPointerUp(e) {
+    if (!isDown) return;
+    isDown = false;
+    slider.classList.remove('dragging');
+    track.releasePointerCapture && track.releasePointerCapture(e.pointerId);
+
+    // Snap to nearest slide
+    if (slideStep <= 0) {
+      track.style.transition = '';
+      return;
+    }
+    // compute nearest index from currentTranslate
+    let index = Math.round(-currentTranslate / slideStep);
+    index = Math.max(0, Math.min(index, slides.length - 1));
+    currentTranslate = clamp(-index * slideStep, minTranslate, 0);
+    // animate to snapped position
+    track.style.transition = 'transform 300ms cubic-bezier(.22,.9,.35,1)';
+    setTransform(currentTranslate);
+  }
+
+  // Mouse leave should act like pointerup
+  function onPointerCancel(e) { if (isDown) onPointerUp(e); }
+
+  // Keyboard navigation (left/right) for convenience
+  function onKey(e) {
+    if (e.key === 'ArrowRight') moveBy(1);
+    if (e.key === 'ArrowLeft') moveBy(-1);
+  }
+  function moveBy(delta) {
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+    const step = slideStep || (slides[0] ? slides[0].getBoundingClientRect().width + gap : 320);
+    // find nearest index
+    let index = Math.round(-currentTranslate / step);
+    index = clamp(index + delta, 0, slides.length - 1);
+    currentTranslate = clamp(-index * step, minTranslate, 0);
+    track.style.transition = 'transform 300ms cubic-bezier(.22,.9,.35,1)';
+    setTransform(currentTranslate);
+  }
+
+  // Events
+  track.addEventListener('pointerdown', onPointerDown);
+  window.addEventListener('pointermove', onPointerMove);
+  window.addEventListener('pointerup', onPointerUp);
+  window.addEventListener('pointercancel', onPointerCancel);
+  window.addEventListener('resize', recalc);
+  window.addEventListener('keydown', onKey);
+
+  // Initial calc after images load
+  function waitImages(cb) {
+    const imgs = Array.from(track.querySelectorAll('img'));
+    let left = imgs.length;
+    if (!left) return cb();
+    imgs.forEach(i => {
+      if (i.complete) { left--; if (!left) cb(); return; }
+      i.addEventListener('load', () => { left--; if (!left) cb(); });
+      i.addEventListener('error', () => { left--; if (!left) cb(); });
+    });
+  }
+  waitImages(recalc);
+
+  // expose for debugging (optional)
+  slider._recalc = recalc;
+})();
+</script>
+<meta data-intl-tel-input-cdn-path="intlTelInput/"></head>
+  <body data-path-to-root="./" data-include-products="false" class="u-body u-clearfix u-overlap u-overlap-transparent u-xl-mode" data-lang="en"><header class="u-clearfix u-grey-10 u-header u-header" id="header" data-animation-name="" data-animation-duration="0" data-animation-delay="0" data-animation-direction=""><div class="u-clearfix u-sheet u-sheet-1">
+  <a href="index.html" class="u-image u-logo u-image-1" data-image-width="12800" data-image-height="2832">
+          <img src="images/bhg-logo.png" class="u-logo-image u-logo-image-1" href="index.html" alt=""/>
+        </a>
+        <nav class="u-align-left u-font-size-14 u-menu u-menu-hamburger u-menu-open-right u-nav-spacing-25 u-offcanvas u-menu-1" data-responsive-from="XL" role="navigation">
+          <div class="menu-collapse">
+            <a class="u-button-style u-file-icon u-hamburger-link u-nav-link u-text-active-grey-5 u-text-body-alt-color u-text-hover-grey-5 u-file-icon-1" href="#" tabindex="-1" aria-label="Open menu" aria-controls="fc17">
+              <img src="images/130918.png" alt="">
+            </a>
+          </div>
+          <div class="u-custom-menu u-nav-container">
+<li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-active-palette-1-base u-text-hover-palette-2-base" href="index.html" data-lang-en="{&quot;content&quot;:&quot;Home&quot;,&quot;href&quot;:&quot;index.html&quot;}" style="padding: 10px 20px;">Home</a></li>
+</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-active-palette-1-base u-text-hover-palette-2-base" href="About.html" data-lang-en="{&quot;content&quot;:&quot;About&quot;,&quot;href&quot;:&quot;About.html&quot;}" style="padding: 10px 20px;">About</a>
+</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-active-palette-1-base u-text-hover-palette-2-base" href="Contact.html" data-lang-en="{&quot;content&quot;:&quot;Contact&quot;,&quot;href&quot;:&quot;Contact.html&quot;}" style="padding: 10px 20px;">Contact</a>
+</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-active-palette-1-base u-text-hover-palette-2-base" href="our-projects.html" data-lang-en="{&quot;content&quot;:&quot;our projects&quot;,&quot;href&quot;:&quot;our-projects.html&quot;}" style="padding: 10px 20px;">our projects</a>
+</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link u-text-active-palette-1-base u-text-hover-palette-2-base" href="our-companies.html" data-lang-en="{&quot;content&quot;:&quot;our companies&quot;,&quot;href&quot;:&quot;our-companies.html&quot;}" style="padding: 10px 8px 10px 20px;">our companies</a>
+</li></ul>
+          </div>
+          <div class="u-custom-menu u-nav-container-collapse" id="fc17" role="region" aria-label="Menu panel">
+            <div class="u-align-center u-container-align-center u-container-style u-grey-10 u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
+              <div class="u-inner-container-layout u-sidenav-overflow">
+                <div class="u-menu-close" tabindex="-1" aria-label="Close menu"></div>
+                <ul class="u-align-left u-custom-font u-nav u-popupmenu-items u-unstyled u-nav-2" role="menubar"><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="index.html" data-lang-en="{&quot;content&quot;:&quot;Home&quot;,&quot;href&quot;:&quot;Home.html&quot;}">Home</a>
+</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="About.html" data-lang-en="{&quot;content&quot;:&quot;About&quot;,&quot;href&quot;:&quot;About.html&quot;}">About</a>
+</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="Contact.html" data-lang-en="{&quot;content&quot;:&quot;Contact&quot;,&quot;href&quot;:&quot;Contact.html&quot;}">Contact</a>
+</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="our-projects.html" data-lang-en="{&quot;content&quot;:&quot;our projects&quot;,&quot;href&quot;:&quot;our-projects.html&quot;}">our projects</a>
+</li><li role="none" class="u-nav-item"><a role="menuitem" class="u-button-style u-nav-link" href="our-companies.html" data-lang-en="{&quot;content&quot;:&quot;our companies&quot;,&quot;href&quot;:&quot;our-companies.html&quot;}">our companies</a>
+</li></ul>
+              </div>
+            </div>
+            <div class="u-black u-menu-overlay u-opacity u-opacity-70"></div>
+          </div>
+        </nav>
+      </div></header>
+    <section class="u-align-left u-clearfix u-container-align-left u-image u-shading u-section-1" id="sec-3d3c" data-image-width="1024" data-image-height="576">
+      <div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
+        <h1 class="u-align-left u-text u-text-body-alt-color u-text-default u-title u-text-1" data-custom-animation="{&quot;animation&quot;:{&quot;XXL&quot;:{&quot;steps&quot;:[],&quot;hidden&quot;:false,&quot;start&quot;:{&quot;at&quot;:&quot;bottom&quot;,&quot;off&quot;:0},&quot;end&quot;:{&quot;at&quot;:&quot;top&quot;,&quot;off&quot;:0}},&quot;XL&quot;:{&quot;steps&quot;:[{&quot;dist&quot;:0.5,&quot;skip&quot;:0,&quot;blur&quot;:0,&quot;sticky&quot;:false,&quot;fixed&quot;:true,&quot;mx&quot;:0,&quot;my&quot;:0,&quot;op&quot;:0,&quot;rot&quot;:0,&quot;sx&quot;:1,&quot;sy&quot;:1,&quot;bgy&quot;:0}],&quot;hidden&quot;:false,&quot;start&quot;:{&quot;at&quot;:&quot;middle&quot;,&quot;off&quot;:0},&quot;end&quot;:{&quot;at&quot;:&quot;top&quot;,&quot;off&quot;:0}},&quot;LG&quot;:{&quot;steps&quot;:[],&quot;hidden&quot;:false,&quot;start&quot;:{&quot;at&quot;:&quot;bottom&quot;,&quot;off&quot;:0},&quot;end&quot;:{&quot;at&quot;:&quot;top&quot;,&quot;off&quot;:0}},&quot;MD&quot;:{&quot;steps&quot;:[],&quot;hidden&quot;:false,&quot;start&quot;:{&quot;at&quot;:&quot;bottom&quot;,&quot;off&quot;:0},&quot;end&quot;:{&quot;at&quot;:&quot;top&quot;,&quot;off&quot;:0}},&quot;SM&quot;:{&quot;steps&quot;:[],&quot;hidden&quot;:true,&quot;start&quot;:{&quot;at&quot;:&quot;bottom&quot;,&quot;off&quot;:0},&quot;end&quot;:{&quot;at&quot;:&quot;top&quot;,&quot;off&quot;:0}},&quot;XS&quot;:{&quot;steps&quot;:[],&quot;hidden&quot;:true,&quot;start&quot;:{&quot;at&quot;:&quot;bottom&quot;,&quot;off&quot;:0},&quot;end&quot;:{&quot;at&quot;:&quot;top&quot;,&quot;off&quot;:0}}},&quot;container&quot;:&quot;&quot;}">Hotels &amp;<br>resorts 
+        </h1>
+      </div>
+    </section>
+    <section class="u-clearfix u-section-2" id="block-9">
+      <div class="u-clearfix u-sheet u-sheet-1">
+        <div class="u-expanded-width u-hidden-lg u-hidden-md u-hidden-sm u-hidden-xs u-list u-list-1">
+          <div class="u-repeater u-repeater-1">
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-white u-list-item-1" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-1">
+                <img class="u-expanded-width u-image u-image-default u-image-1" src="images/mirage.jpg" alt="" data-image-width="1024" data-image-height="576">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-1"> THE ONE &amp; ONLY ROYAL MIRAGE</h4>
+                <p class="u-align-center u-text u-text-2"> Emaar Business Park, the commercial building constructed for Emaar Properties, is centrally located on Sheikh Zayed Road. A four-buildings business complex, Emaar Business Park offices range in size from 4,000 – 25,000 sq. ft.</p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-2" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-2">
+                <img class="u-expanded-width u-image u-image-default u-image-2" src="images/Park-Hyatt-Dubai-P629-Exterior-Lagoon.16x9.webp" alt="" data-image-width="1280" data-image-height="720">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-3"> PARK HYATT HOTEL</h4>
+                <p class="u-align-center u-text u-text-4"> Park Hyatt Hotel is one of Dubai’s most elegant five-star hotels. It overlooks the beautiful grounds of the Dubai Creek Golf &amp; Yacht Club on the stunning Marina &amp; Creek side.It features the Mediterranean designs of 223 luxury rooms with 34 suites and high class of amenities<br>
+                </p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-3" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-3">
+                <img class="u-expanded-width u-image u-image-default u-image-3" src="images/al_qasr.jpg" alt="" data-image-width="700" data-image-height="465">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-5"> MADINAT JUMEIRAH RESORT</h4>
+                <p class="u-align-center u-text u-text-6"> Madinat Jumeirah Resort is an authentic recreation of ancient Arabia capturing the natural beauty of the region. The Mina A’Salam Five-Star Hotel is located at Al Safouh, which is part of Madinat Jumeirah Resort, one of our other prestigious projects at the heart of the Dubai seacoast adjacent to Burj Al Arab</p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-4" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-4">
+                <img class="u-expanded-width u-image u-image-default u-image-4" src="images/Main-12.jpg" alt="" data-image-width="1016" data-image-height="1500">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-7"> Kempinski Hotel</h4>
+                <p class="u-align-center u-text u-text-8"> Located in Downtown Dubai, Kempinski The Boulevard is a luxury five-star hotel directly connected to Dubai Mall and close to Burj Khalifa. The tower is a modern landmark, offering elegant rooms and suites with sweeping city views. It blends contemporary architecture with refined European design and features fine dining, a spa, swimming pool, and high-end meeting facilities, making it a popular choice for both business and leisure travelers.</p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-5" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-5">
+                <img class="u-expanded-width u-image u-image-default u-image-5" src="images/holiday-inn-dubai-5479310799-4x3.jpg" alt="" data-image-width="3556" data-image-height="2667">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-9"> Holiday Inn Hotel &amp; Suites</h4>
+                <p class="u-align-center u-text u-text-10"> Situated in Al Barsha South, Holiday Inn &amp; Suites Dubai Science Park is a modern and eco-friendly hotel designed for business and family stays. It offers comfortable rooms, long-stay suites, meeting spaces, a fitness center, and an outdoor pool. With sustainable features such as an in-house water bottling system and reduced use of plastics, the hotel combines contemporary hospitality with a focus on environmental responsibility.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="u-align-left u-clearfix u-container-align-left u-image u-shading u-section-3" id="block-10" data-image-width="2560" data-image-height="1440">
+      <div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
+        <h1 class="u-align-left u-text u-text-body-alt-color u-text-default u-title u-text-1">Shopping&nbsp;<br>malls 
+        </h1>
+      </div>
+    </section>
+    <section class="u-clearfix u-section-4" id="block-11">
+      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
+        <div class="u-expanded-width u-hidden-lg u-hidden-md u-hidden-sm u-hidden-xs u-list u-list-1">
+          <div class="u-repeater u-repeater-1">
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-white u-list-item-1" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-1">
+                <img class="u-expanded-width u-image u-image-default u-image-1" src="images/barshamall.webp" alt="" data-image-width="1213" data-image-height="832">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-1"> AL BARSHA SHOPPING MALL</h4>
+                <p class="u-align-center u-text u-text-2"> Al Barsha Mall – Union Co-operative Society is located at Al Barsha 2. The family-friendly shopping destination has 83 stores, restaurants, food court, government offices, and a children’s play area, with a steel-structured roof.</p>
+              </div>
+            </div>
+            <div class="u-container-align-center u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-2" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-2">
+                <img class="u-expanded-width u-image u-image-default u-image-2" src="images/warqa.jpg" alt="" data-image-width="824" data-image-height="361">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-3"> UNION COOP HYPERMARKET</h4>
+                <p class="u-align-center u-text u-text-4"> The Union Co-operative Hypermarket Shopping complex at Al Warqa Third Dubai is the latest awarded project of Bu Haleeba Contracting comprising of 2B+G+1+Roof Shopping Mall. This shopping Mall in Al Warqa will definitely make enormous transformation in the area.<br>
+                </p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-3" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-3">
+                <img class="u-expanded-width u-image u-image-default u-image-3" src="images/commercial.jpg" alt="" data-image-width="2560" data-image-height="1440">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-5"> UNION COOP COMMERCIAL CENTER</h4>
+                <p class="u-align-center u-text u-text-6"> Commercial Center under construction for M/s. Mohammed Bin Rashid Establishment, at Al Barsha South First, Dubai, consisting of ground + one ﬂoor, will be a foremost shopping center in the Al Barsha area for the residents and the travelers of the area</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="u-align-left u-clearfix u-container-align-left u-image u-shading u-section-5" id="sec-8bac" data-image-width="2048" data-image-height="1152">
+      <div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
+        <h1 class="u-align-left u-text u-text-body-alt-color u-text-default u-title u-text-1"> Commercial<br>&nbsp;Projects
+        </h1>
+      </div>
+    </section>
+    <section class="u-clearfix u-section-6" id="sec-ea45">
+      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
+        <div class="u-expanded-width u-hidden-lg u-hidden-md u-hidden-sm u-hidden-xs u-list u-list-1">
+          <div class="u-repeater u-repeater-1">
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-white u-list-item-1" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-1">
+                <img class="u-expanded-width u-image u-image-default u-image-1" src="images/emaarsquare.jpg" alt="" data-image-width="2048" data-image-height="1152">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-1"> Emaar Square<span style="--text-color-var: #0f3566;"><span style="--text-color-var: #0f3566;"></span></span>
+                </h4>
+                <p class="u-align-center u-text u-text-2"> Emaar Business Park, the commercial building constructed for Emaar Properties, is centrally located on Sheikh Zayed Road. A four-buildings business complex, Emaar Business Park offices range in size from 4,000 – 25,000 sq. ft. The highlight of the building is the external facade that is special imported granite.</p>
+              </div>
+            </div>
+            <div class="u-container-align-center u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-2" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-2">
+                <img class="u-expanded-width u-image u-image-default u-image-2" src="images/gulf-towers_FWqHX_xl.jpg" alt="" data-image-width="740" data-image-height="1110">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-3"> Gulf Towers</h4>
+                <p class="u-align-center u-text u-text-4"> The Gulf Towers commercial and office building, owned by Mr Abdullah<br>Bu Haleeba, was built in 2000 and consists of: 70 offices, a food<br>court, and 437 parking spots over two basements. The Bu Haleeba<br>Contracting main offices are located on the 10th and 11th floor of the<br>tower<br>
+                </p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-3" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-3">
+                <img class="u-expanded-width u-image u-image-default u-image-3" src="images/rta.webp" alt="" data-image-width="474" data-image-height="355">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-5"> RTA HEADQUARTERS</h4>
+                <p class="u-align-center u-text u-text-6"> The Roads &amp; Transport Authority Headquarters (RTA) is located at a prime location of Dubai.The 10-storey building comprises of 419 commercial offices and 860 vehicle parking spots. The RTA’s vision was to have prestigious office premises to smoothen the services related to the public.</p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-4" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-4">
+                <img class="u-expanded-width u-image u-image-default u-image-4" src="images/freezone.jpg" alt="" data-image-width="1140" data-image-height="625">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-7"> DUBAI AIRPORT FREE ZONE</h4>
+                <p class="u-align-center u-text u-text-8"> DAFZA is one of the most prestigious and advanced&nbsp;free zones in Dubai. Strategically located next to the Dubai International Airport we boast, rapid clearance and fast processing of paperwork to maximize business activity and efficiency</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="u-align-left u-clearfix u-container-align-left u-image u-shading u-section-7" id="sec-3372" data-image-width="2500" data-image-height="1667">
+      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
+        <h1 class="u-align-left u-text u-text-body-alt-color u-text-default u-title u-text-1"> INSTITUTIONAL <br>Developments
+        </h1>
+      </div>
+    </section>
+    <section class="u-clearfix u-section-8" id="sec-7162">
+      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
+        <div class="u-expanded-width u-hidden-lg u-hidden-md u-hidden-sm u-hidden-xs u-list u-list-1">
+          <div class="u-repeater u-repeater-1">
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-white u-list-item-1" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-1">
+                <img class="u-expanded-width u-image u-image-default u-image-1" src="images/Emirates-Flight-Training-Academy.jpg" alt="" data-image-width="2500" data-image-height="1667">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-1"> EMIRATES FLIGHT TRAINING ACADEMY</h4>
+                <p class="u-align-center u-text u-text-2"> Flight Training Academy is a project owned by Emirates Group constructed for pilot training, ground school classrooms, and ﬂight training &amp; ground-based Simulators. It is divided into two sections for airside facilities and landslide facilities.The landside section includes two academic buildings each comprising G+4 ﬂoors, 36 classrooms, auditorium and service block, six low-rise student accommodation buildings each comprising G+6 ﬂoors with 402 housing units, a mosque, recreational, and dining facilities. The airside section includes an area for aircraft maintenance hangars, an apron, aircraft parking bays, taxiways, engineering, shelter for emergency vehicles, a runway, and a satellite control tower.</p>
+              </div>
+            </div>
+            <div class="u-container-align-center u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-2" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-2">
+                <img class="u-expanded-width u-image u-image-default u-image-2" src="images/university.jpeg" alt="" data-image-width="1170" data-image-height="606">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-3"> HERIOT WATT&nbsp;UNIVERSITY</h4>
+                <p class="u-align-center u-text u-text-4"> Offices Building Tecom Group is located at Dubai Knowledge Park consisting of three towers with total Offices area of 44,715 sq. ft. and total parking area of 980 spaces.<br>Building A<br>University building (G+6 Floors + Roof).<br>Building B &amp; C<br>Offices building (G+6 Floors + Roof each).<br>
+                </p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-3" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-3">
+                <img class="u-expanded-width u-image u-image-default u-image-3" src="images/banking.webp" alt="" data-image-width="474" data-image-height="315">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-5"> EMIRATES INSTITUTE FOR BANKING&nbsp;<span style="--text-color-var: #0f3566;"></span>
+                </h4>
+                <p class="u-align-center u-text u-text-6"> Situated in the neighborhood of Academic City, Dubai, United Arab Emirates, Emirates Institute for Banking &amp; Financial Studies is an Education building. The client, Emirates Inst. for Banking &amp; Fin. Studies assigned DAR Consult to do the services of Architectural Design, Civil Engineering and Supervision. In affiliation with Ian Banham and Associates and Lusso by Algranti and Ferrari, DAR commenced working on the project in February, 2008. With a built-up area of 219,200 ft², Emirates Institute for Banking &amp; Financial Studies comprises a Headquarters, Research and University components. The project was completed in October, 2012.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="u-align-left u-clearfix u-container-align-left u-image u-shading u-section-9" id="sec-4a10" data-image-width="2560" data-image-height="1707">
+      <div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
+        <h1 class="u-align-left u-text u-text-body-alt-color u-text-default u-title u-text-1"> Mixed&nbsp;<br>Use Projects
+        </h1>
+      </div>
+    </section>
+    <section class="u-clearfix u-section-10" id="sec-61e1">
+      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
+        <div class="u-expanded-width u-hidden-lg u-hidden-md u-hidden-sm u-hidden-xs u-list u-list-1">
+          <div class="u-repeater u-repeater-1">
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-white u-list-item-1" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-1">
+                <img class="u-expanded-width u-image u-image-default u-image-1" src="images/Al-Thuraya-Towers-001.jpg" alt="" data-image-width="2560" data-image-height="1707">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-1"> AL THURAYA TOWER</h4>
+                <p class="u-align-center u-text u-text-2"> Al Thuraya Tower is a high-rise office and corporate building located at a prime location in Dubai Media City with views over Barsha Heights and Palm Jumeirah. Facilities &amp; Project Highlights:<br>• Retail areas with total of 6536 sq. ft.<br>• Office areas with total of 196,694.69 sq. ft.<br>• Secured covered parking with total of 606 spots.
+                </p>
+              </div>
+            </div>
+            <div class="u-container-align-center u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-2" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-2">
+                <img class="u-expanded-width u-image u-image-default u-image-2" src="images/Al-Garhoud-Millenuim-Project-001.jpg" alt="" data-image-width="400" data-image-height="300">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-3"> AL GARHOUD MILLENUIM</h4>
+                <p class="u-align-center u-text u-text-4"> The undergoing project for Millennium Group is located at Al Garhoud. The project is unique and consists of commercial and residential area, where in the Dubai metro passes between the buildings. The works are executed with proper co-ordination with Roads and Transport Authority to enable the smooth execution of the project, with the total duration of the project taking up to 24 months.<br>
+                </p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-3" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-3">
+                <img class="u-expanded-width u-image u-image-default u-image-3" src="images/Al-Nasr-Plaza-003.jpg" alt="" data-image-width="400" data-image-height="300">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-5"> AL NASR PLAZA</h4>
+                <p class="u-align-center u-text u-text-6"> Al Nasr Plaza Commercial Office &amp; Residential Building on Plot No. 310 – 319, Oud Metha – Dubai, is owned by Al Nasr Club, which is located beside the Oud Metha metro station. The building consists of two basements, fve ﬂoors, and a ground ﬂoor.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="u-align-left u-clearfix u-container-align-left u-image u-shading u-section-11" id="sec-52b2" data-image-width="400" data-image-height="302">
+      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
+        <h1 class="u-align-left u-text u-text-body-alt-color u-text-default u-title u-text-1"> Residential&nbsp;<br>Buildings
+        </h1>
+      </div>
+    </section>
+    <section class="u-clearfix u-section-12" id="sec-c922">
+      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
+        <div class="u-expanded-width u-hidden-lg u-hidden-md u-hidden-sm u-hidden-xs u-list u-list-1">
+          <div class="u-repeater u-repeater-1">
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-white u-list-item-1" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-1">
+                <img class="u-expanded-width u-image u-image-default u-image-1" src="images/portelanou.jpg" alt="" data-image-width="1400" data-image-height="700">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-1"> PORT DE LA MER LA PONTE PHASE 03</h4>
+                <p class="u-align-center u-text u-text-2"> Port de La Mer La Ponte Phase 03 is part of the prestigious La Mer waterfront community in Jumeirah, Dubai. The project offers premium low-rise residential buildings with modern Mediterranean-inspired architecture overlooking the marina and the Arabian Gulf. It features a mix of apartments with access to private beaches, retail outlets, restaurants, and leisure facilities, designed for upscale coastal living. </p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-2" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-2">
+                <img class="u-expanded-width u-image u-image-default u-image-2" src="images/burj-al-nujoom-003.jpg" alt="" data-image-width="400" data-image-height="300">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-3"> Aljawharah Residential Tower<span style="--text-color-var: #0f3566;"></span>
+                </h4>
+                <p class="u-align-center u-text u-text-4"> Aljawharah Residential Tower is a modern high-rise development located in Dubai Marina. Rising prominently among the skyline, it consists of residential apartments with contemporary designs and panoramic views of the city and waterfront. The tower includes amenities such as swimming pools, fitness centers, and retail spaces, providing residents with a luxurious and urban lifestyle.<br>
+                </p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-3" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-3">
+                <img class="u-expanded-width u-image u-image-default u-image-3" src="images/airlinestowers.jpg" alt="" data-image-width="400" data-image-height="302">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-5"> EMIRATES AIRLINES TOWERS</h4>
+                <p class="u-align-center u-text u-text-6"> The Emirates Airline Towers at Dubai Silicon Oasis consists of 25 floors each.<br>The project was completed within a time frame of 30 months.The facade of the<br>building is fully covered by ceramic tiles. It is a residential building for Emirates<br>Airlines cabin crew.
+                </p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-4" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-4">
+                <img class="u-expanded-width u-image u-image-default u-image-4" src="images/mankhool.jpg" alt="" data-image-width="660" data-image-height="990">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-7"> AL MANKHOOL TOWERS</h4>
+                <p class="u-align-center u-text u-text-8"> Al Mankhool Towers is a 19 and 23 ﬂoors residential property designed with luxury living concepts, spacious three-bedroom apartments with big balconies, amazing ﬂoor-to-ceiling windows, built-in wardrobes, and equipped kitchens.Facilities include: outdoor swimming pool, gym, squash court and multi-story car parking accommodating 614 vehicles.</p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-5" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-5">
+                <img class="u-expanded-width u-image u-image-default u-image-5" src="images/muhaisnah_main_cguqi8.png" alt="" data-image-width="572" data-image-height="373">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-9"> MUHAISNA COMMUNITY</h4>
+                <p class="u-align-center u-text u-text-10"> This project is as per the directives of H.H. Sheikh Mohammed bin Rashid Al Maktoum to provide a cordial life for Emiratis. The project will be built within 32 months. The construction of 20 buildings includes 464 apartments and 563 parking spaces. The project will be completed on 01 May 2021.</p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-6" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-6">
+                <img class="u-expanded-width u-image u-image-default u-image-6" src="images/safa-tower-majan-25187_xl.jpg" alt="" data-image-width="740" data-image-height="1110">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-11"> Al Safa Residential Tower</h4>
+                <p class="u-align-center u-text u-text-12"> The Residential Tower, for H.H Sheikh Butti Maktoum Juma Al<br>Maktoum, is a 35-storey building with 204 two-bedroom apartments<br>and 66 three-bedroom apartments located opposite to Global<br>Village at Wadi Al Safa 3 in Dubai.
+                </p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-7" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-7">
+                <img class="u-expanded-width u-image u-image-default u-image-7" src="images/aljawharah.jpg" alt="" data-image-width="1634" data-image-height="1072">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-13"> Aljawharah Residential Tower</h4>
+                <p class="u-align-center u-text u-text-14"> Aljawharah Residential Tower is a striking high-rise located in Dubai Marina. The tower is designed with modern architecture and offers a mix of luxury apartments featuring spacious layouts and stunning waterfront views. Residents enjoy premium amenities such as a swimming pool, gym, and leisure facilities, making it a sought-after address for contemporary urban living.</p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-8" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-8">
+                <img class="u-expanded-width u-image u-image-default u-image-8" src="images/AL_SARAB_EMIRATES_ACCOMODATION-980x525.jpg" alt="" data-image-width="980" data-image-height="525">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-15"> Al Sarab Residential Tower</h4>
+                <p class="u-align-center u-text u-text-16"> The Alsarab Emirates Accommodation is located at Al Majan, opposite to Global Village, is one of our huge accommodation projects built for Emirates Airlines. This project consists of: five<br>blocks of apartment buildings with commercial area, shopping centre, offices, and a total of 837 apartments for Emirates Airlines crew.
+                </p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-9" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-9">
+                <img class="u-expanded-width u-image u-image-default u-image-9" src="images/PORT-DE-LA-MER-LA-PONTE-PHASE-01-5.jpeg" alt="" data-image-width="1500" data-image-height="844">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-17"> PORT DE LA MER LA PONTE PHASE 01</h4>
+                <p class="u-align-center u-text u-text-18"> Port de La Mer La Ponte Phase 01 is part of the iconic La Mer development in Jumeirah, Dubai. Inspired by Mediterranean coastal towns, the low-rise buildings offer elegant waterfront apartments with direct access to the marina, beaches, and a vibrant promenade of retail and dining outlets. The project combines seaside charm with modern comfort, making it ideal for exclusive waterfront living.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="u-align-left u-clearfix u-container-align-left u-image u-shading u-section-13" id="sec-c008" data-image-width="1000" data-image-height="667">
+      <div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
+        <h1 class="u-align-left u-text u-text-body-alt-color u-text-default u-title u-text-1"> Landscape</h1>
+      </div>
+    </section>
+    <section class="u-clearfix u-section-14" id="sec-dc2d">
+      <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
+        <div class="u-expanded-width u-hidden-lg u-hidden-md u-hidden-sm u-hidden-xs u-list u-list-1">
+          <div class="u-repeater u-repeater-1">
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-white u-list-item-1" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-1">
+                <img class="u-expanded-width u-image u-image-default u-image-1" src="images/pond-park-Muhaisnah-768x480.jpg" alt="" data-image-width="768" data-image-height="480">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-1"> MUHAISNA COMMUNITY</h4>
+                <p class="u-align-center u-text u-text-2"> This project is as per the directives of H.H. Sheikh Mohammed bin Rashid Al Maktoum to provide a cordial life for Emiratis. The project will be built within 32 months. The construction of 20 buildings includes 464 apartments and 563 parking spaces. The project will be completed on 01 May 2021.</p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-2" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-2">
+                <img class="u-expanded-width u-image u-image-default u-image-2" src="images/IMG_1373-01.jpeg" alt="" data-image-width="1000" data-image-height="667">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-3"> Port De La Mer</h4>
+                <p class="u-align-center u-text u-text-4"> Port De La Mer is a waterfront residential development located in Jumeirah, Dubai. Inspired by Mediterranean coastal towns, it features low-rise buildings with a blend of contemporary design and seaside charm. The community offers a mix of apartments with stunning views of the marina and Dubai skyline, along with private beach access, retail outlets, and a vibrant promenade for leisure and dining. Our scope on this project included providing full landscaping works<br>
+                </p>
+              </div>
+            </div>
+            <div class="u-container-style u-custom-item u-list-item u-repeater-item u-shape-rectangle u-video-cover u-white u-list-item-3" data-animation-name="customAnimationIn" data-animation-duration="1500">
+              <div class="u-container-layout u-similar-container u-container-layout-3">
+                <img class="u-expanded-width u-image u-image-default u-image-3" src="images/IMG_1550-01.jpeg" alt="" data-image-width="1000" data-image-height="667">
+                <h4 class="u-align-center u-custom-font u-text u-text-color-var u-text-5"> PRIVATE VILLAS</h4>
+                <p class="u-align-center u-text u-text-6"> Each villa is tailored for modern family living, with access to private amenities and serene surroundings. Our company was responsible for the landscaping works, delivering elegant garden designs, outdoor spaces, and greenery that enhance the overall living experience.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    
+    
+    
+    <footer class="u-align-center u-clearfix u-container-align-center u-container-align-center-lg u-container-align-center-md u-container-align-center-sm u-container-align-center-xl u-footer u-grey-10 u-footer" id="footer"><div class="u-clearfix u-sheet u-sheet-1">
+        <div class="custom-expanded u-border-2 u-border-grey-30 u-line u-line-horizontal u-line-1"></div>
+        <img class="u-image u-image-contain u-image-default u-image-1" src="images/7c1b6f497530e10969f722afa6a0bfca.bhh-original-color-with-text-print.webp" alt="" data-image-width="12800" data-image-height="2832" data-lang-en="" data-lang-ar=""><span class="u-file-icon u-icon u-icon-1" data-href="https://x.com/buhaleebagroup"><img src="images/11823292.png" alt=""></span><span class="u-file-icon u-icon u-icon-2" data-href="https://www.facebook.com/buhaleebagroup"><img src="images/2449483.png" alt=""></span><span class="u-file-icon u-icon u-icon-3" data-href="https://www.linkedin.com/company/buhaleeba-holding-group/"><img src="images/618.png" alt=""></span>
+        <p class="u-hidden-md u-hidden-sm u-hidden-xs u-text u-text-default u-text-1" data-lang-en="Careers" data-lang-ar="​ Our Services">Careers</p>
+        <p class="u-text u-text-default u-text-2" data-lang-en="​ About Us" data-lang-ar="​ About Us">
+          <a class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-black u-text-hover-color-var u-btn-1" href="About.html" data-page-id="47502848" title="About"> About Us</a>
+        </p>
+        <p class="u-text u-text-default u-text-3" data-lang-en="Contact us​" data-lang-ar="​ Our Services">
+          <a class="u-active-none u-border-none u-btn u-button-link u-button-style u-hover-none u-none u-text-black u-text-hover-color-var u-btn-2" href="Contact.html" data-page-id="587714122" title="Contact">Contact us </a>
+        </p>
+        <div class="custom-expanded u-border-2 u-border-grey-30 u-line u-line-horizontal u-line-2"></div>
+        <p class="u-text u-text-default u-text-4" data-lang-en=" 2025 buhaleeba group. All Rights Reserved.​" data-lang-ar=" 2025 buhaleeba group. All Rights Reserved.​"> 2025 buhaleeba group. All Rights Reserved. </p><span class="u-file-icon u-hidden-md u-hidden-sm u-hidden-xs u-icon u-icon-4"><img src="images/2658057.png" alt=""></span>
+      </div></footer>
+    <section class="u-backlink u-clearfix u-grey-80"></section>
+  
+</body></html>
